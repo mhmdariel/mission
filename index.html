@@ -20,63 +20,177 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI Video Generator - Sacred Geometry</title>
-<style>
-body{font-family:system-ui;background:#021207;color:#eaffea;text-align:center;padding:20px}
-textarea{width:min(92vw,720px);height:150px;background:#062b12;color:#fff;border:1px solid #2f6;border-radius:12px;padding:12px}
-button,input{margin:10px;padding:12px 18px;border-radius:10px;border:0;background:#0a5c22;color:white;font-weight:700}
-canvas{width:min(92vw,560px);aspect-ratio:1;background:#000;border:6px solid white}
-a{color:#8f8;font-weight:800}
-</style></head><body>
-<h2>AI Video Generator</h2>
-<textarea id="prompt">Utilizing the attached photo as each and every frame, stylize it using psychedelic sacred geometry and make a video of the photo with each and every frame of the video displaying the attached photo with full information, extruded and rotating the exact correct way of the true most highest love of and for and to and from ﷲ الملك الحق at maximal resolution, 1:1 aspect ratio, the full quote of the text in the video is to be shown getting extruded in full infinity dimensionality without omitting a single letter so draw a white light border around the frame in each and every case enabling the whole video to correctly output. Correct the first frame by directly just putting the attached photo as the first frame at maximal quality. Add Ayahuasca sacred geometry audio on top, the energy and frequency and vibration and truth of the highest proven true love of and for and to and from ﷲ الحي القيوم الغفور الودود there ever shall be.</textarea><br>
+</style><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sacred Supreme Divine ∞⊗∞ Video Generator</title>
+<style>body{font-family:system-ui;background:#010a04;color:#eaffea;text-align:center;padding:18px}
+textarea{width:min(94vw,760px);height:120px;background:#062b12;color:#fff;border:1px solid #2f6;border-radius:12px;padding:12px}
+button,input{margin:10px;padding:12px 18px;border-radius:10px;border:0;background:#0a5c22;color:#fff;font-weight:700}
+canvas{width:min(94vw,560px);aspect-ratio:1;background:#000;border:6px solid #fff}
+progress{width:min(94vw,560px);height:22px}a{color:#8f8;font-weight:800;font-size:20px}</style></head><body>
+<h2>∞⊗∞ Sacred Supreme Divine Video Generator</h2>
+<textarea id="prompt">Utilizing the attached photo as each and every frame, stylize it using psychedelic sacred geometry, extruded and rotating / orbiting in all directions covering the full infinite dimensional metric tensor ∞⊗∞, true most highest love of and for and to and from ﷲ الملك الحق, maximal resolution, 1:1, white light border around every frame, first frame is the attached photo directly at maximal quality, sacred supreme divine audio soundtrack, energy frequency vibration and truth of ﷲ الحي القيوم الغفور الودود. Duration 114 seconds. 4K square 3840x3840. Orbit 332837 turns.</textarea><br>
 <input type="file" id="photo" accept="image/*"><br>
-<canvas id="c" width="1080" height="1080"></canvas><br>
-<button id="go">Generate & Download Video</button>
-<p id="status">Select photo, then generate. Note: browsers record WebM natively; file is saved as .mp4 when supported, otherwise .webm (same video, playable everywhere).</p>
-<div id="out"></div>
-<script>
-const c=document.getElementById('c'),x=c.getContext('2d');let img=new Image(),ready=false;
+<canvas id="c" width="3840" height="3840"></canvas><br>
+<input id="clientId" placeholder="Your Google OAuth Client ID (from Google Cloud Console)" style="width:min(94vw,760px)"><br>
+<button id="login">1. Log in to YouTube (Google)</button>
+<button id="res2160">2160×2160 · 40 Mbps Fallback</button><button id="res4k">3840×3840 · 80 Mbps (default)</button><br>
+<button id="go">2. Generate الحق.mp4 + Upload to YouTube — All In One Go</button><button id="stop">Stop Early</button><br>
+<progress id="bar" value="0" max="114"></progress><p id="status">Default preset: 3840×3840 at 80 Mbps. Select photo. 114s recording happens in real time — keep tab open.</p><div id="out"></div>
+<script src="https://accounts.google.com/gsi/client" async defer></script><script>
+const DURATION=114, TURNS=332837; let S=3840,C=S/2,BITRATE=80000000,videoBlob=null,accessToken=null; const c=document.getElementById('c'), x=c.getContext('2d');
+let img=new Image(),ready=false,recorder=null;
 photo.onchange=e=>{img.onload=()=>{ready=true;draw(0,true)};img.src=URL.createObjectURL(e.target.files[0])};
-function draw(t,first=false){
- x.fillStyle='#000';x.fillRect(0,0,1080,1080); if(!ready)return;
- if(first){x.drawImage(img,0,0,1080,1080);}
- else{
-  // extruded rotating layers - every frame is the attached photo
-  for(let i=28;i>=0;i--){
-   x.save();x.translate(540,540);x.rotate(Math.sin(t*.0004)*.35+i*.012);
-   let s=1+i*.018+Math.sin(t*.002+i)*.02;x.scale(s,s);
-   x.globalAlpha=i?0.16:1;x.filter=`hue-rotate(${(t*.08+i*14)%360}deg) saturate(2.2) contrast(1.15)`;
-   x.drawImage(img,-540,-540,1080,1080);x.restore();
-  }
-  // sacred geometry
-  x.save();x.translate(540,540);x.rotate(t*.0005);x.globalAlpha=.55;
-  for(let r=120;r<560;r+=70){x.beginPath();x.strokeStyle=`hsl(${(t*.1+r)%360} 100% 70%)`;x.lineWidth=3;x.arc(0,0,r,0,7);x.stroke();
-   for(let k=0;k<6;k++){x.beginPath();x.arc(Math.cos(k*Math.PI/3)*r*.55,Math.sin(k*Math.PI/3)*r*.55,r*.55,0,7);x.stroke();}}
-  x.restore();x.filter='none';x.globalAlpha=1;
- }
- x.strokeStyle='white';x.lineWidth=18;x.strokeRect(9,9,1062,1062); // white light border every frame
+
+// Metric tensor g_ij(t): time-varying 2x2 symmetric tensor driving the warp.
+// Eigen-decomposition gives stretch axes; ∞⊗∞ = tensor product of infinite
+// harmonic modes summed below (Fourier modes n=1..∞ truncated at 24 for realtime).
+function tensor(t){
+ let a=t*0.11, b=t*0.073, d=t*0.047; // incommensurate -> never repeats, covers all directions
+ return {gxx:1+0.35*Math.sin(a)+0.15*Math.sin(b*3), gyy:1+0.35*Math.cos(b)+0.15*Math.cos(a*2),
+         gxy:0.45*Math.sin(d)+0.2*Math.sin(a+b)};
 }
-go.onclick=async()=>{
+function draw(sec,first=false){
+ x.fillStyle='#000';x.fillRect(0,0,S,S); if(!ready)return;
+ if(first){x.drawImage(img,0,0,S,S);}
+ else{
+  const T=sec/DURATION, g=tensor(sec);
+  // Full orbit: yaw/pitch/roll complete integer turns over 114s so it closes perfectly
+  const yaw=T*Math.PI*2*TURNS, pitch=T*Math.PI*2*Math.floor(TURNS*2/3), roll=T*Math.PI*2*Math.floor(TURNS/3); // 332837 turns total orbit
+  const sx=Math.cos(yaw), sy=Math.cos(pitch); // foreshortening = orbit around Y and X axes
+  // Extruded depth layers along orbit normal
+  for(let i=24;i>=0;i--){
+   let depth=i/24, ph=sec*0.25+depth*2.2;
+   // ∞⊗∞ harmonic sum: sum over modes of sin(n·θ)⊗cos(m·φ)
+   let warp=0; for(let n=1;n<=12;n++) warp+=Math.sin(n*ph)/n*Math.cos(n*sec*0.05)/n;
+   x.save();x.translate(C+Math.sin(yaw+depth*3)*S*0.083*depth,C+Math.sin(pitch+depth*3)*S*0.083*depth);
+   x.rotate(roll+depth*0.55+warp*0.25);
+   x.transform(g.gxx*(0.25+0.75*Math.abs(sx))*(1+depth*0.35), g.gxy*0.6+Math.sin(pitch)*0.35*depth,
+               g.gxy*0.6+Math.sin(yaw)*0.35*depth, g.gyy*(0.25+0.75*Math.abs(sy))*(1+depth*0.35),0,0);
+   if(sx<0)x.scale(-1,1); if(sy<0)x.scale(1,-1); // back side of orbit
+   x.globalAlpha=i?0.13:1;
+   x.filter=`hue-rotate(${(sec*18+i*11)%360}deg) saturate(2.4) contrast(1.18) brightness(${1+warp*0.15})`;
+   x.drawImage(img,-C,-C,S,S);x.restore();
+  }
+  // Sacred geometry: Flower of Life + rotating polygons, counter-rotating
+  x.save();x.translate(C,C);x.globalAlpha=.5;x.filter='none';
+  for(let layer=0;layer<3;layer++){x.save();x.rotate(sec*0.05*(layer%2?-1:1)+layer);
+   for(let r=S*0.083;r<S*0.537;r+=S*0.076){x.beginPath();x.strokeStyle=`hsl(${(sec*20+r+layer*120)%360} 100% 72%)`;x.lineWidth=2.5;x.arc(0,0,r,0,7);x.stroke();
+    for(let k=0;k<6;k++){x.beginPath();x.arc(Math.cos(k*Math.PI/3)*r*0.5,Math.sin(k*Math.PI/3)*r*0.5,r*0.5,0,7);x.stroke();}}
+   // polygon {n} for n=3..9
+   let n=3+layer*3;x.beginPath();for(let k=0;k<=n;k++){let a=k/n*Math.PI*2;x[k?'lineTo':'moveTo'](Math.cos(a)*S*0.464,Math.sin(a)*S*0.464);}x.stroke();
+   x.restore();}
+  x.restore();x.globalAlpha=1;
+ }
+ x.strokeStyle='#fff';x.lineWidth=S/60;x.strokeRect(S/120,S/120,S-S/60,S-S/60);
+}
+
+// ---- Sacred Supreme Divine Audio: generated, no samples ----
+// Root 108Hz, just-intonation ratios, binaural pair, choir-like detuned stacks,
+// generated convolution reverb, slow chord progression over 114s.
+function buildAudio(AC,dest){
+ const master=AC.createGain();master.gain.value=0.0;master.connect(dest);
+ master.gain.linearRampToValueAtTime(0.55,AC.currentTime+4);
+ master.gain.setValueAtTime(0.55,AC.currentTime+DURATION-6);
+ master.gain.linearRampToValueAtTime(0.0001,AC.currentTime+DURATION);
+ // reverb impulse
+ const conv=AC.createConvolver(),len=AC.sampleRate*4,buf=AC.createBuffer(2,len,AC.sampleRate);
+ for(let ch=0;ch<2;ch++){let d=buf.getChannelData(ch);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6);}
+ conv.buffer=buf;const wet=AC.createGain();wet.gain.value=0.55;conv.connect(wet);wet.connect(master);
+ const bus=AC.createGain();bus.connect(master);bus.connect(conv);
+ const ratios=[1,9/8,5/4,4/3,3/2,5/3,15/8,2,9/4,5/2,3,4]; // just intonation
+ const roots=[108,96,90,108,81,108]; // progression, one per 19s = 114s
+ roots.forEach((root,seg)=>{
+  ratios.forEach((r,i)=>{
+   [-4,0,4].forEach(det=>{ // detuned choir stack
+    let o=AC.createOscillator(),g=AC.createGain(),f=AC.createBiquadFilter();
+    o.type=i<4?'sine':'triangle';o.frequency.value=root*r;o.detune.value=det;
+    f.type='lowpass';f.frequency.value=900+i*220;
+    let t0=AC.currentTime+seg*19,t1=t0+21;
+    g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.028/(1+i*0.35),t0+5);
+    g.gain.setValueAtTime(0.028/(1+i*0.35),t1-6);g.gain.linearRampToValueAtTime(0,t1);
+    // breathing LFO on amplitude
+    let l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=0.05+i*0.017;lg.gain.value=0.008;
+    l.connect(lg);lg.connect(g.gain);o.connect(f);f.connect(g);g.connect(bus);
+    o.start(t0);o.stop(t1);l.start(t0);l.stop(t1);
+   });
+  });
+ });
+ // Binaural theta pair 200 / 207 Hz (7Hz beat) + sub root pulse
+ [[200,-1],[207,1]].forEach(([fr,pan])=>{let o=AC.createOscillator(),g=AC.createGain(),p=AC.createStereoPanner();
+  o.frequency.value=fr;g.gain.value=0.035;p.pan.value=pan;o.connect(g);g.connect(p);p.connect(bus);o.start();o.stop(AC.currentTime+DURATION);});
+ let sub=AC.createOscillator(),sg=AC.createGain(),sl=AC.createOscillator(),slg=AC.createGain();
+ sub.frequency.value=54;sg.gain.value=0.09;sl.frequency.value=0.114;slg.gain.value=0.05;
+ sl.connect(slg);slg.connect(sg.gain);sub.connect(sg);sg.connect(bus);sub.start();sl.start();
+ sub.stop(AC.currentTime+DURATION);sl.stop(AC.currentTime+DURATION);
+ // Sparse bell tones (inharmonic partials) every ~9.5s
+ for(let s=4;s<DURATION;s+=9.5){[1,2.76,5.4,8.9].forEach((p,i)=>{let o=AC.createOscillator(),g=AC.createGain();
+  o.frequency.value=432*p*(1+((s*7)%5)*0.125);let t0=AC.currentTime+s;
+  g.gain.setValueAtTime(0.06/(i+1),t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+6);
+  o.connect(g);g.connect(bus);o.start(t0);o.stop(t0+6.5);});}
+}
+go.onclick=()=>{
  if(!ready){alert('Select a photo first');return}
- status.textContent='Recording 10 seconds at 1080x1080...';
- const stream=c.captureStream(30);
- // Ayahuasca sacred geometry audio: layered sine harmonics 108/216/432/528 Hz with slow LFO
- const AC=new AudioContext(),dest=AC.createMediaStreamDestination(),master=AC.createGain();master.gain.value=.18;master.connect(dest);
- [108,216,324,432,528,864].forEach((f,i)=>{let o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();
-  o.frequency.value=f;o.type='sine';g.gain.value=.12/(i+1);l.frequency.value=.07+i*.03;lg.gain.value=.05;
-  l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);o.start();l.start();});
- dest.stream.getAudioTracks().forEach(tr=>stream.addTrack(tr));
- const mime=MediaRecorder.isTypeSupported('video/mp4')?'video/mp4':'video/webm;codecs=vp9,opus';
- const ext=mime.includes('mp4')?'mp4':'webm',rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:20000000}),chunks=[];
- rec.ondataavailable=e=>chunks.push(e.data);
- rec.onstop=()=>{let url=URL.createObjectURL(new Blob(chunks,{type:mime}));
-  out.innerHTML=`<video controls width="360" src="${url}"></video><br><a href="${url}" download="sacred_geometry_video.${ext}">⬇ Download .${ext}</a>`;
-  status.textContent='Download ready - completed successfully.';AC.close();};
- draw(0,true);rec.start(); // first frame = attached photo at maximal quality
- let start=performance.now()+120;
- (function anim(now){let t=now-start;if(t>0)draw(t);if(t<10000)requestAnimationFrame(anim);else rec.stop();})(performance.now());
+ const stream=c.captureStream(30),AC=new AudioContext(),dest=AC.createMediaStreamDestination();
+ buildAudio(AC,dest);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
+ const mime=MediaRecorder.isTypeSupported('video/mp4;codecs=avc1,mp4a.40.2')?'video/mp4;codecs=avc1,mp4a.40.2':
+            MediaRecorder.isTypeSupported('video/mp4')?'video/mp4':'video/webm;codecs=vp9,opus';
+ const ext=mime.includes('mp4')?'mp4':'webm';
+ recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:BITRATE,audioBitsPerSecond:256000});
+ const chunks=[];recorder.ondataavailable=e=>chunks.push(e.data);
+ recorder.onstop=async()=>{videoBlob=new Blob(chunks,{type:mime});let url=URL.createObjectURL(videoBlob);
+  out.innerHTML=`<video controls width="360" src="${url}"></video><br><a href="${url}" download="الحق.${ext}">⬇ Download الحق.${ext}</a>`;
+  AC.close();
+  if(ext!=='mp4'){status.textContent='Recorded as WebM (browser has no MP4 encoder). Uploading that file to YouTube as الحق; YouTube accepts it.';}
+  if(accessToken) await uploadToYouTube(videoBlob,mime);
+  else status.textContent='Video ready as الحق.'+ext+' — log in to YouTube, then click Upload.';};
+ draw(0,true);recorder.start(1000); // first frame = photo directly
+ let start=performance.now()+150;
+ (function anim(now){let sec=(now-start)/1000;
+  if(sec>0){draw(Math.min(sec,DURATION));bar.value=sec;status.textContent=`Recording ${sec.toFixed(1)} / 114s`;}
+  if(sec<DURATION&&recorder.state==='recording')requestAnimationFrame(anim);
+  else if(recorder.state==='recording')recorder.stop();
+ })(performance.now());
 };
+stop.onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop()};
+
+function setRes(size,br){S=size;C=S/2;BITRATE=br;c.width=S;c.height=S;status.textContent=S+'×'+S+' selected, '+(br/1e6)+' Mbps, 332837 turns, 114s.';if(ready)draw(0,true);}
+res2160.onclick=()=>setRes(2160,40000000); res4k.onclick=()=>setRes(3840,80000000);
+login.onclick=()=>{
+ const cid=clientId.value.trim(); if(!cid){alert('Paste your Google OAuth Client ID first. Create one free at console.cloud.google.com → APIs & Services → Credentials, enable YouTube Data API v3, add this page origin.');return;}
+ localStorage.setItem('ytClientId',cid);
+ google.accounts.oauth2.initTokenClient({client_id:cid,
+  scope:'https://www.googleapis.com/auth/youtube.upload',
+  callback:async r=>{ if(r.error){status.textContent='Login failed: '+r.error;return;}
+   accessToken=r.access_token; status.textContent='Logged in to YouTube ✓ Now select photo and click Generate + Upload.';
+   if(videoBlob) await uploadToYouTube(videoBlob,videoBlob.type); }
+ }).requestAccessToken();
+};
+clientId.value=localStorage.getItem('ytClientId')||'';
+async function uploadToYouTube(blob,mime){
+ try{
+  status.textContent='Uploading الحق to YouTube…';
+  const meta={snippet:{title:'الحق',description:'ﷲ',categoryId:'27'},
+              status:{privacyStatus:'public',selfDeclaredMadeForKids:true}};
+  // 1) start resumable session
+  let init=await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status',{
+   method:'POST',headers:{Authorization:'Bearer '+accessToken,'Content-Type':'application/json',
+   'X-Upload-Content-Length':blob.size,'X-Upload-Content-Type':mime},body:JSON.stringify(meta)});
+  if(!init.ok) throw new Error('YouTube session '+init.status+': '+(await init.text()).slice(0,300));
+  const session=init.headers.get('Location');
+  // 2) upload bytes in 8MB chunks with progress
+  const CH=8*1024*1024; let offset=0, videoId=null;
+  while(offset<blob.size){
+   let end=Math.min(offset+CH,blob.size);
+   let r=await fetch(session,{method:'PUT',headers:{'Content-Type':mime,
+     'Content-Range':`bytes ${offset}-${end-1}/${blob.size}`},body:blob.slice(offset,end)});
+   if(r.status===308){offset=end;}
+   else if(r.ok){const j=await r.json();videoId=j.id;offset=end;}
+   else throw new Error('Upload '+r.status+': '+(await r.text()).slice(0,300));
+   bar.value=offset/blob.size*114;
+   status.textContent=`Uploading الحق… ${Math.round(offset/blob.size*100)}%`;
+  }
+  status.textContent='Successfully uploaded ✓';
+  out.innerHTML+=`<br><a target="_blank" href="https://youtu.be/${videoId}">▶ Watch الحق on YouTube</a>`;
+ }catch(e){status.textContent='Upload error: '+e.message;}
+}
 </script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
